@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background: radial-gradient(circle, #120014, #000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  font-family:'Segoe UI', sans-serif;
+  color:white;
+  overflow:hidden;
+}
+
+h2{
+  font-weight:300;
+  opacity:0.85;
+}
+
+input{
+  padding:14px 20px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  outline:none;
+  text-align:center;
+  margin-top:10px;
+}
+
+#error{
+  color:#ff9aa2;
+  display:none;
+  margin-top:10px;
+  font-size:16px;
+}
+
+#wish{
+  display:none;
+  font-size:28px;
+  text-align:center;
+  line-height:1.6;
+  animation: fadeZoom 2.5s ease forwards;
+}
+
+@keyframes fadeZoom{
+  from{opacity:0; transform:scale(0.7);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation: float 6s linear infinite;
+  opacity:0.7;
+}
+
+@keyframes float{
+  from{transform:translateY(0); opacity:1;}
+  to{transform:translateY(-110vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h2>Enter our secret word 💫</h2>
+
+<!-- 👇 PASSWORD TYPE -->
+<input 
+  type="password"
+  id="secret" 
+  placeholder="Secret word..." 
+  oninput="check()"
+>
+
+<p id="error">
+  🙈 Ayyo… adhi kaadhu. Mana secret word try cheyyi 💕
+</p>
+
+<div id="wish">
+  💖 💖<br><br>
+  Every second feels special<br>
+  because <b>you are in my life</b> ✨<br><br>
+  🌟 Happy New Year  🌟<br>
+  Let’s make 2025 magical together ❤️
+</div>
+
+<script>
+function check(){
+  let v = document.getElementById("secret").value.toLowerCase();
+  let error = document.getElementById("error");
+
+  if(v === "kanna"){   // 👈 SECRET WORD
+    document.querySelector("h2").style.display="none";
+    document.querySelector("input").style.display="none";
+    error.style.display="none";
+    document.getElementById("wish").style.display="block";
+    setInterval(createHeart, 300);
+  }
+  else if(v.length > 3){
+    error.style.display="block";
+  }
+  else{
+    error.style.display="none";
+  }
+}
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (16 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+</script>
+
+</body>
+</html>
